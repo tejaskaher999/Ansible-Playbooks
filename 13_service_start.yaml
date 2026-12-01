@@ -1,0 +1,15 @@
+---
+- name: To start services
+  hosts: webserver
+  gather_facts: no
+
+  tasks:
+    - name: Start service
+      service:
+        name: "{{ item }}"
+        state: started
+        enabled: yes
+      loop:
+        - tuned
+        - crond
+...
