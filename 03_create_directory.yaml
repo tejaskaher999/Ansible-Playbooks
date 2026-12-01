@@ -1,0 +1,11 @@
+---
+- name: To Create Directory
+  hosts: webserver
+  gather_facts: no
+  
+  tasks:
+     - name: "Creating Directory"
+       file:
+         path: /root/Test
+         state: directory
+...

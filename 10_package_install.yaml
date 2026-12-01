@@ -1,0 +1,13 @@
+---
+- name: To install the packages
+  hosts: webserver
+  gather_facts: no
+
+  tasks:
+    - name: Install package
+      dnf:
+        name: "{{ item }}"
+        state: present
+      loop:
+        - vsftpd
+...

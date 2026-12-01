@@ -1,0 +1,13 @@
+---
+- name: To update the packages
+  hosts: webserver
+  gather_facts: no
+
+  tasks:
+    - name: Update package
+      dnf:
+        name: "{{ item }}"
+        state: latest
+      loop:
+        - vsftpd
+...

@@ -1,0 +1,11 @@
+---
+- name: To Delete Group
+  hosts: webserver
+  gather_facts: no
+
+  tasks:
+    - name: Delete Group
+      group:
+        name: hr
+        state: absent
+...

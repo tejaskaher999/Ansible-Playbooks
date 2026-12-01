@@ -1,0 +1,20 @@
+---
+- name: To create files
+  hosts: webserver
+  gather_facts: no
+
+  tasks:
+    - name: "Creating file"
+      file:
+        path: "{{ item }}"
+        state: touch
+        owner: root
+        group: root
+        mode: '0644'
+      loop:
+          - /root/test1.txt
+          - /root/test2.txt
+          - /root/test3.txt
+          - /root/test4.txt
+          - /root/test5.txt
+...

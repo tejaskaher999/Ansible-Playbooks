@@ -1,0 +1,30 @@
+---
+- name: To create users
+  hosts: webserver
+  gather_facts: no
+
+  tasks:
+    - name: Create users
+      user:
+        name: "{{ item }}"
+        state: present
+        comment: User for testing
+        groups: wheel
+        shell: /bin/bash
+      loop:
+        - user1
+        - user2
+        - user3
+        - user4
+        - user5
+
+    - name: Create special user
+      user:
+        name: barry
+        state: present
+        comment: Special user
+        uid: 2002
+        home: /tmp/barry
+        groups: wheel
+        shell: /bin/bash
+...

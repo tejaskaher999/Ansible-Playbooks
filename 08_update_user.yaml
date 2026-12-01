@@ -1,0 +1,21 @@
+---
+- name: Update User
+  hosts: webserver
+  gather_facts: no
+
+  tasks:
+    - name: Update user
+      user:
+        name: "{{ item }}"
+        state: present
+        group: "{{ item }}"
+        groups: [] 
+        append: no
+      loop:
+        - user1
+        - user2
+        - user3
+        - user4
+        - user5
+        - barry
+...

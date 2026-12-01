@@ -1,0 +1,11 @@
+---
+- name: To Create Group
+  hosts: webserver
+  gather_facts: no
+
+  tasks:
+    - name: Create Group
+      group:
+        name: hr
+        state: present
+...

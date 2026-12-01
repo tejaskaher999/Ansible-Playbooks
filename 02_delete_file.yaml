@@ -1,0 +1,17 @@
+---
+- name: Delete Files
+  hosts: webserver
+  gather_facts: no
+
+  tasks:
+    - name: Deleting files
+      file:
+        path: "{{ item }}"
+        state: absent
+      loop:
+        - /root/test1.txt
+        - /root/test2.txt
+        - /root/test3.txt
+        - /root/test4.txt
+        - /root/test5.txt
+...
