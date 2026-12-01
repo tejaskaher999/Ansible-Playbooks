@@ -1,0 +1,44 @@
+---
+- name: Multi tasks playbook
+  hosts: webserver
+  gather_facts: no
+
+  tasks:
+    - name: Create group
+      group:
+        name: web
+        state: present
+
+    - name: Create user
+      user:
+        name: harry
+        state: present
+        groups: web
+
+    - name: Create folder
+      file:
+        path: /tmp/redhat
+        state: directory
+        owner: root
+        group: root
+        mode: '0640'
+
+    - name: Create file
+      file:
+        path: /tmp/redhat/test.txt
+        state: touch
+
+    - name: Install package
+      dnf:
+        name: ftp
+        state: present
+
+    - name: Restart service
+      service:
+        name: crond
+        state: restarted
+
+    - name: Print message
+      debug:
+        msg: "All steps executed!"
+...
