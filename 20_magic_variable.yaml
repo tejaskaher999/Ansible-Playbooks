@@ -1,0 +1,10 @@
+---
+- name: Magic Variable Example
+  hosts: webserver
+  gather_facts: no
+
+  tasks:
+    - name: Magic Variable
+      debug:
+        msg: "This is running on {{ inventory_hostname }}"
+...

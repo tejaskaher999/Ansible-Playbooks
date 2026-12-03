@@ -1,0 +1,10 @@
+---
+- name: Variables using inventory file
+  hosts: webserver
+  gather_facts: no
+
+  tasks:
+    - name: To print message
+      debug:
+        msg: "{{ port }} is not equal to {{ port1 }} and {{ pkg }} {{ total }}"
+...

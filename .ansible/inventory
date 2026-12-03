@@ -2,7 +2,7 @@
 8.8.8.8
 
 [webserver]
-192.168.0.[130:131]
+192.168.0.[130:131] port=80 port1=90
 
 [server]
 192.168.0.129
@@ -20,3 +20,7 @@ webserver
 server
 dbserver
 extra
+
+[webserver:vars]
+pkg=vsftpd
+total=Total value is 8080

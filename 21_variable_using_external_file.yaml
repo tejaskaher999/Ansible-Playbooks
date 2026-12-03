@@ -1,0 +1,13 @@
+---
+- name: Variables using external file
+  hosts: webserver
+  gather_facts: no
+
+  vars_files:
+    - /root/Ansible-Playbooks/00_vars.yaml
+
+  tasks:
+    - name: To print message
+      debug:
+        msg: "App Version: {{ app_version }}"
+...

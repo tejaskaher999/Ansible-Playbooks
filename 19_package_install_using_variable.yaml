@@ -4,15 +4,13 @@
   gather_facts: no
 
   vars:
-    web: httpd
-    ftp: vsftpd
+    packages:
+      - httpd
+      - vsftpd
 
   tasks:
-    - name: "To install {{ item }} package"
+    - name: Install packages
       dnf:
-        name: "{{ item }}"
+        name: "{{ packages }}"
         state: present
-      loop:
-        - "{{ web }}"
-        - "{{ ftp }}"
 ...
