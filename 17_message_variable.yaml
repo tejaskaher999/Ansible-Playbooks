@@ -1,0 +1,13 @@
+---
+- name: Variable Example
+  hosts: webserver
+  gather_facts: no
+
+  vars:
+    hello: Welcome to Tejas YouTube Channel
+
+  tasks:
+    - name: To print the message from variable
+      debug:
+        msg: "{{ hello }}"
+...

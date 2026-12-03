@@ -1,0 +1,18 @@
+---
+- name: Variable Example
+  hosts: webserver
+  gather_facts: no
+
+  vars:
+    usr:
+      - harry
+      - barry
+      - larry
+
+  tasks:
+    - name: To create user using variable
+      user:
+        name: "{{ item }}"
+        state: present
+      loop: "{{ usr }}"
+...
