@@ -1,0 +1,12 @@
+---
+- name: Jinja and template example
+  hosts: webserver
+  gather_facts: yes
+  become: true
+
+  tasks:
+    - name: Write hostname using Jinja Template
+      template:
+        src: /root/Ansible-Playbooks/99_test.j2
+        dest: /root/hostname
+...

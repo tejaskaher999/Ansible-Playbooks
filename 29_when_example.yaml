@@ -1,0 +1,21 @@
+---
+- name: When example
+  hosts: webserver
+
+  tasks:
+    - name: Installing httpd package when OS family == RedHat
+      dnf:
+        name: httpd
+        state: present
+      when: ansible_os_family == "RedHat"
+
+    - name: "Installing tuned package when OS distribution version == 9.0"
+      dnf:
+        name: tuned
+        state: present
+      when: ansible_distribution_version == "9.0"
+
+    - name: Display hostname when OS family == Fedora
+      shell: hostname
+      when: ansible_os_family == "Fedora"
+...

@@ -1,0 +1,20 @@
+---
+- name: Delegate to example
+  hosts: webserver
+  gather_facts: no
+
+  tasks:
+
+    - name: Display hostname
+      shell: hostname
+
+    - name: To restart service
+      service:
+        name: tuned
+        state: restarted
+        enabled: yes
+      delegate_to: 192.168.0.130
+
+    - name: "To display IP address"
+      shell: ifconfig
+...

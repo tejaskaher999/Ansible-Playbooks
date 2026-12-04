@@ -1,0 +1,16 @@
+---
+- name: To restart services using loop
+  hosts: webserver
+  gather_facts: no
+
+  tasks:
+    - name: Service restart
+      service:
+        name: "{{ item }}"
+        state: restarted
+        enabled: yes
+      loop:
+        - tuned
+        - crond
+        - sshd
+...

@@ -1,0 +1,22 @@
+---
+- name: Handlers example
+  hosts: webserver
+  gather_facts: no
+  become: true
+
+  tasks:
+    - name: Copy file
+      copy:
+        src: /root/test1.txt
+        dest: /tmp/test1.txt
+      notify: To restart service
+
+    - name: Get hostname
+      command: hostname
+
+  handlers:
+    - name: To restart service
+      service:
+        name: crond
+        state: restarted
+...

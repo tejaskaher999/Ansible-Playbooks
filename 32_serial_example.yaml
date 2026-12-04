@@ -1,0 +1,14 @@
+---
+- name: "Serial example"
+  hosts: dbserver
+  gather_facts: no
+  serial: 1
+
+  tasks:
+    - name: Get Hostname
+      shell: hostname
+
+    - name: Print message
+      debug:
+        msg: Hello
+...

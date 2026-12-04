@@ -1,0 +1,26 @@
+---
+- name: Multi task example
+  hosts: webserver
+  gather_facts: no
+
+  tasks:
+    - name: Create group
+      group:
+        name: hr
+        state: present
+      tags: grp
+
+    - name: Create User
+      user:
+        name: user6
+        state: present
+      tags: usr
+
+    - name: Restart service
+      service:
+        name: tuned
+        state: restarted
+      tags:
+        - srv
+        - srv1
+...

@@ -1,0 +1,17 @@
+---
+- name: Create a files using loop
+  hosts: webserver
+  gather_facts: no
+
+  tasks:
+    - name: Create files
+      file:
+        name: "{{ item }}"
+        state: touch
+      loop:
+        - /root/test1.txt
+        - /root/test2.txt
+        - /root/test3.txt
+        - /root/test4.txt
+        - /root/test5.txt
+...
