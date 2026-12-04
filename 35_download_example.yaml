@@ -1,0 +1,19 @@
+---
+- name: To download image
+  hosts: webserver
+  gather_facts: no
+
+  tasks:
+    - name: RPM Download Image
+      get_url:
+        url: https://dl.fedoraproject.org/pub/epel/epel-release-latest-9.noarch.rpm
+        dest: /root/epel-release-latest-9.noarch.rpm
+        mode: '0644'
+
+    - name: Install RPM
+      shell: rpm -ivh /root/epel-release-latest-9.noarch.rpm
+      ignore_errors: yes
+
+    - name: Verify Installation
+      shell: rpm -q epel-release
+...

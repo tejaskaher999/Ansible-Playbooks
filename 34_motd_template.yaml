@@ -1,0 +1,13 @@
+---
+- name: MOTD Template Example
+  hosts: webserver
+  gather_facts: yes
+  vars:
+    system_owner: admin@tejas.com
+
+  tasks:
+    - name: To copy 98_motd.j2 file
+      template:
+        src: /root/Ansible-Playbooks/98_motd.j2
+        dest: /root/motd
+...
