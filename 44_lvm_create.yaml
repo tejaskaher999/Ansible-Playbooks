@@ -1,10 +1,11 @@
 ---
-- name: To create lvm
+- name: To create LVM
   hosts: webserver
   gather_facts: no
+  become: yes
 
   tasks:
-    - name: To create first partition
+    - name: Create first partition
       parted:
         device: /dev/sdb
         number: 1
@@ -12,32 +13,40 @@
         part_start: 1MB
         part_end: 512MB
         flags: [lvm]
-    - name: To create second partition
+
+    - name: Create second partition
       parted:
         device: /dev/sdb
         number: 2
         state: present
         part_start: 512MB
-        part_end: 1GB
+        part_end: 1.1GB
         flags: [lvm]
+
     - name: Create volume group
       lvg:
         vg: vg0
-        pvs: /dev/sdb1,/dev/sdb2
-    - name: Logical volume create
+        pvs:
+          - /dev/sdb1
+          - /dev/sdb2
+
+    - name: Create logical volume
       lvol:
         vg: vg0
         lv: lv0
-        size: "1GB"
-    - name:  To format the lvm
+        size: 1g
+
+    - name: Format logical volume
       filesystem:
         dev: /dev/vg0/lv0
         fstype: ext4
-    - name: To create mount point
+
+    - name: Create mount point
       file:
         path: /lvm
         state: directory
-    - name: Mount the lvm
+
+    - name: Mount logical volume
       mount:
         src: /dev/vg0/lv0
         path: /lvm

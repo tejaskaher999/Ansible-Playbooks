@@ -1,0 +1,12 @@
+---
+- name: To extend lvm
+  hosts: webserver
+  gather_facts: no
+
+  tasks:
+    - name: Extend lvm
+      lvol:
+        vg: vg0
+        lv: lv0
+        size: 2g
+...
