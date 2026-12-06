@@ -1,0 +1,20 @@
+---
+- name: To reduce lvm size
+  hosts: webserver
+  gather_facts: no
+
+  tasks:
+    - name: Unmount the lvm
+      shell: umount /dev/vg0/lv0
+
+    - name: lv reduce
+      lvol:
+        vg: vg0
+        lv: lv0
+        size: 1g
+        resizefs: yes
+        force: yes
+    
+    - name: To mount lv
+      shell: mount /dev/vg0/lv0 /lvm
+...

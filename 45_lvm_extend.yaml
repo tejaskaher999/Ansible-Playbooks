@@ -1,34 +1,26 @@
+
 ---
-- name: Extend LVM
+- name: Extend existing LVM and filesystem
   hosts: webserver
-  gather_facts: no
   become: yes
+  gather_facts: no
 
   tasks:
-    - name: Create partition 3 using remaining disk space
+
+    - name: Create remaining partition
       community.general.parted:
         device: /dev/sdb
         number: 3
         state: present
         part_start: 1GiB
         part_end: 100%
-        flags: [lvm]
+        flags:
+          - lvm
 
-    - name: Refresh partition table
+    - name: Inform kernel about partition changes
       command: partprobe /dev/sdb
-      changed_when: false
 
-    - name: Check whether partition 3 is already a PV
-      command: pvs /dev/sdb3
-      register: pv_check
-      failed_when: false
-      changed_when: false
-
-    - name: Initialize partition 3 as physical volume
-      command: pvcreate /dev/sdb3
-      when: pv_check.rc != 0
-
-    - name: Extend volume group
+    - name: Add partition to existing volume group
       community.general.lvg:
         vg: vg0
         pvs:
@@ -37,10 +29,14 @@
           - /dev/sdb3
         state: present
 
-    - name: Extend logical volume to 2 GiB and resize filesystem
+    - name: Resize physical volume to use full partition
+      command: pvresize /dev/sdb3
+
+    - name: Extend logical volume and filesystem
       community.general.lvol:
         vg: vg0
         lv: lv0
-        size: 2g
+        size: +100%FREE
         resizefs: yes
+        state: present
 ...

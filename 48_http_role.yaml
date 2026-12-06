@@ -1,0 +1,8 @@
+---
+- name: To configure http service
+  hosts: webserver
+  gather_facts: yes
+
+  roles:
+    - http
+...

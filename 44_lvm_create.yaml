@@ -20,7 +20,7 @@
         number: 2
         state: present
         part_start: 512MB
-        part_end: 1.1GB
+        part_end: 1GB
         flags: [lvm]
 
     - name: Create volume group
@@ -34,7 +34,7 @@
       lvol:
         vg: vg0
         lv: lv0
-        size: 1g
+        size: 100%FREE
 
     - name: Format logical volume
       filesystem:

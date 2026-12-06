@@ -1,0 +1,22 @@
+---
+# tasks file for http
+- name: To install package
+  dnf:
+    name: httpd
+    state: present
+- name: Copy httpd.conf file
+  copy:
+    src: httpd.conf
+    dest: /etc/httpd/conf/httpd.conf
+  notify: To start service
+- name: Copy index.j2
+  template:
+    src: index.j2
+    dest: /var/www/html/index.html
+- name: To allow http service
+  firewalld:
+    service: "{{ rule }}"
+    permanent: yes
+    immediate: yes
+    state: enabled
+...

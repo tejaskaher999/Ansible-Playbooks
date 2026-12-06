@@ -1,0 +1,30 @@
+---
+- name: To delete lvm partition
+  hosts: webserver
+  gather_facts: no
+
+  tasks:
+    - name: Unmount the lvm
+      mount:
+        path: /lvm
+        state: absent
+    - name: lv remove
+      lvol:
+        vg: vg0
+        lv: lv0
+        state: absent
+        force: yes
+    - name: vg remove
+      lvg:
+        vg: vg0
+        state: absent
+    - name: To remove partition
+      parted:
+        device: /dev/sdb
+        number: "{{ item }}"
+        state: absent
+      loop:
+        - "3"
+        - "2"
+        - "1"
+...
