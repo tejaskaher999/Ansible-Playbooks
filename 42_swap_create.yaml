@@ -1,0 +1,25 @@
+---
+- name: To create swap partition
+  hosts: webserver
+  gather_facts: no
+
+  tasks:
+    - name: To create partition
+      parted:
+        device: /dev/sdb
+        number: 1
+        state: present
+        part_start: 1MB
+        part_end: 2GB
+        flags: [swap]
+    - name: Swap format
+      shell: mkswap /dev/sdb1
+    - name: Swap on
+      shell: swapon /dev/sdb1
+    - name: Entry fstab file
+      mount:
+        src: /dev/sdb1
+        path: none
+        fstype: swap
+        state: present
+...

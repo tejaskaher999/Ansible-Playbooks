@@ -1,0 +1,18 @@
+---
+- name: To create cronjob using Ansible Playbook
+  hosts: webserver
+  gather_facts: no
+
+  tasks:
+    - name: Cronjob set
+      cron:
+        name: "task1"
+        state: present
+        user: root
+        minute: "30"
+        hour: "09"
+        day: "*"
+        month: "*"
+        weekday: "*"
+        job: 'logger "Ansible Logs"'
+...

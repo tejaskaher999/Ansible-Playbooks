@@ -1,0 +1,17 @@
+---
+- name: To update kernel
+  hosts: webserver
+  gather_facts: no
+
+  tasks:
+    
+    - name: Update kernel
+      dnf:
+        name: kernel-6.12.0-*
+        state: latest
+      notify: Restart server
+    
+  handlers:
+    - name: Restart server
+      reboot:
+...

@@ -1,0 +1,18 @@
+---
+- name: To patch / update the OS
+  hosts: webserver
+  gather_facts: no
+
+  tasks:
+    
+    - name: OS patch
+      dnf:
+        name: "*"
+        state: latest
+      notify: Reboot Server
+
+  handlers:
+
+    - name: Reboot Server
+      reboot:
+...

@@ -1,0 +1,28 @@
+---
+- name: To create a partition
+  hosts: webserver
+  gather_facts: no
+
+  tasks:
+    - name: Create first partition
+      parted:
+        device: /dev/sdb
+        number: 1
+        state: present
+        part_start: 1MB
+        part_end: 2GB
+    - name: To format partition
+      filesystem:
+        dev: /dev/sdb1
+        fstype: xfs
+    - name: To create folder
+      file:
+        path: /data
+        state: directory
+    - name: Mount the partition
+      mount:
+        src: /dev/sdb1
+        path: /data
+        fstype: xfs
+        state: mounted
+...

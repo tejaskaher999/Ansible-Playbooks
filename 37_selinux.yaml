@@ -1,0 +1,12 @@
+---
+- name: To modify selinux file
+  hosts: webserver
+  gather_facts: no
+
+  tasks:
+    - name: Modify selinux file
+      lineinfile:
+        path: /etc/selinux/config
+        regexp: '^SELINUX='
+        line: SELINUX=enforcing
+...

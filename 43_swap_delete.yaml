@@ -1,0 +1,18 @@
+---
+- name: To delete swap
+  hosts: webserver
+  gather_facts: no
+
+  tasks:
+    - name: Swap off
+      shell: swapoff /dev/sdb1
+    - name: Remove fstab entry
+      mount:
+        path: none
+        state: absent
+    - name: Delete partition
+      parted:
+        device: /dev/sdb
+        number: 1
+        state: absent
+...
